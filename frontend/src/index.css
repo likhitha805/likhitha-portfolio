@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #04060e;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: #04060e;
+    overflow-x: hidden;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    color: #fff;
+    background: rgba(59, 130, 246, 0.45);
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050814;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), rgba(139, 92, 246, 0.45));
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.75), rgba(139, 92, 246, 0.75));
+  }
+}
+
+@media (pointer: fine) {
+
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active [role='button'] {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(145deg,
+        rgba(15, 23, 48, 0.62) 0%,
+        rgba(8, 13, 30, 0.56) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-300;
+  }
+
+  .glass-panel-hover:hover {
+    border-color: rgba(34, 211, 238, 0.35);
+    box-shadow: 0 24px 60px -22px rgba(34, 211, 238, 0.2),
+      0 0 32px -16px rgba(139, 92, 246, 0.32),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, #22d3ee 0%, #60a5fa 45%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(145deg, rgba(13, 20, 42, 0.8), rgba(7, 11, 26, 0.85));
+    border: 1px solid transparent;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+        rgba(34, 211, 238, 0.45),
+        rgba(59, 130, 246, 0.2),
+        rgba(168, 85, 247, 0.45));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+    background-size: 200% 200%;
+    box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.65);
+  }
+
+  .btn-primary:hover {
+    background-position: 100% 50%;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 36px -8px rgba(139, 92, 246, 0.68);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-navy-800/60 px-6 py-3 text-sm font-medium text-slate-100 backdrop-blur-md transition-all duration-300;
+  }
+
+  .btn-secondary:hover {
+    @apply border-electric-cyan/50 bg-navy-700/70 text-white;
+    box-shadow: 0 0 24px -8px rgba(34, 211, 238, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-700/70 bg-navy-950/75 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none backdrop-blur-md transition-all duration-200;
+  }
+
+  .input-field:focus {
+    @apply border-electric-cyan/70 ring-2 ring-electric-cyan/20;
+  }
+
+  .section-container {
+    @apply relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+}
+
+.aurora-bg {
+  background:
+    radial-gradient(650px circle at 12% 10%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(600px circle at 88% 18%, rgba(34, 211, 238, 0.14), transparent 58%),
+    radial-gradient(700px circle at 50% 82%, rgba(59, 130, 246, 0.11), transparent 60%),
+    #04060e;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
+}
+
+.project-visual-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

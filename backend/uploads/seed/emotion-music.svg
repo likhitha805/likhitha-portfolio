@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="mBg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#1d1442"/>
+      <stop offset="55%" stop-color="#0a1026"/>
+      <stop offset="100%" stop-color="#04060e"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#mBg)"/>
+  <path d="M80 330 C190 160, 320 500, 440 315 S700 130, 820 330 S1020 470, 1120 270" stroke="url(#wave)" stroke-width="5" stroke-opacity="0.85" fill="none"/>
+  <path d="M80 360 C210 230, 330 430, 460 330 S690 210, 830 350 S1010 430, 1120 320" stroke="#22d3ee" stroke-width="2.5" stroke-opacity="0.55" fill="none"/>
+  <path d="M80 295 C200 410, 350 200, 470 305 S710 430, 840 290 S1020 210, 1120 310" stroke="#a855f7" stroke-width="2.5" stroke-opacity="0.55" fill="none"/>
+  <!-- Glowing glass center sphere -->
+  <circle cx="600" cy="315" r="128" fill="#0d1532" fill-opacity="0.8" stroke="url(#wave)" stroke-width="2.5"/>
+  <circle cx="600" cy="315" r="92" stroke="rgba(34,211,238,0.35)" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <!-- Minimalist audio bars inside sphere -->
+  <g fill="url(#wave)">
+    <rect x="552" y="290" width="10" height="50" rx="5"/>
+    <rect x="574" y="255" width="10" height="120" rx="5"/>
+    <rect x="596" y="235" width="10" height="160" rx="5"/>
+    <rect x="618" y="268" width="10" height="94" rx="5"/>
+    <rect x="640" y="296" width="10" height="38" rx="5"/>
+  </g>
+  <text x="600" y="592" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">AFFECTIVE AI · EMOTION MUSIC ENGINE</text>
+</svg>

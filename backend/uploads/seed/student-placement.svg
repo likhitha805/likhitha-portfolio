@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="pBg" cx="55%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#111d42"/>
+      <stop offset="100%" stop-color="#04060e"/>
+    </radialGradient>
+    <linearGradient id="pBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="pLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#pBg)"/>
+  <g stroke="rgba(148,163,184,0.08)" stroke-width="1">
+    <path d="M160 150h880M160 250h880M160 350h880M160 450h880M160 510h880"/>
+  </g>
+  <!-- Ascending ML prediction bars -->
+  <rect x="220" y="390" width="84" height="120" rx="12" fill="url(#pBar)" fill-opacity="0.55"/>
+  <rect x="355" y="330" width="84" height="180" rx="12" fill="url(#pBar)" fill-opacity="0.68"/>
+  <rect x="490" y="275" width="84" height="235" rx="12" fill="url(#pBar)" fill-opacity="0.78"/>
+  <rect x="625" y="220" width="84" height="290" rx="12" fill="url(#pBar)" fill-opacity="0.88"/>
+  <rect x="760" y="160" width="84" height="350" rx="12" fill="url(#pLine)" fill-opacity="0.9"/>
+  <rect x="895" y="115" width="84" height="395" rx="12" fill="url(#pLine)"/>
+  <!-- Trend curve -->
+  <path d="M262 365 Q440 285 532 250 T802 145 L937 98" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="262" cy="365" r="7" fill="#22d3ee"/>
+  <circle cx="532" cy="250" r="7" fill="#60a5fa"/>
+  <circle cx="802" cy="145" r="7" fill="#a855f7"/>
+  <circle cx="937" cy="98" r="9" fill="#ffffff"/>
+  <text x="600" y="592" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">PLACEMENT ANALYTICS · ENSEMBLE ML</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="bBg" cx="48%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#141e42"/>
+      <stop offset="60%" stop-color="#070c1e"/>
+      <stop offset="100%" stop-color="#03050c"/>
+    </radialGradient>
+    <radialGradient id="heat" cx="56%" cy="43%" r="16%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bBg)"/>
+  <g stroke="rgba(34,211,238,0.06)" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200"/>
+    <path d="M200 0v675M400 0v675M600 0v675M800 0v675M1000 0v675"/>
+  </g>
+  <!-- ViT Patch Grid on Left -->
+  <g transform="translate(115, 195)">
+    <rect x="0" y="0" width="230" height="230" rx="18" fill="rgba(15,23,48,0.65)" stroke="rgba(34,211,238,0.35)"/>
+    <g stroke="rgba(34,211,238,0.28)" stroke-width="1">
+      <line x1="57.5" y1="0" x2="57.5" y2="230"/><line x1="115" y1="0" x2="115" y2="230"/><line x1="172.5" y1="0" x2="172.5" y2="230"/>
+      <line x1="0" y1="57.5" x2="230" y2="57.5"/><line x1="0" y1="115" x2="230" y2="115"/><line x1="0" y1="172.5" x2="230" y2="172.5"/>
+    </g>
+    <rect x="115" y="57.5" width="57.5" height="57.5" fill="rgba(168,85,247,0.38)" stroke="#a855f7" stroke-width="2"/>
+    <rect x="57.5" y="115" width="57.5" height="57.5" fill="rgba(34,211,238,0.28)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="115" y="268" text-anchor="middle" fill="#22d3ee" font-family="monospace" font-size="14" letter-spacing="2">ViT PATCH ATTENTION</text>
+  </g>
+  <!-- Central Holographic Brain MRI + Grad-CAM -->
+  <circle cx="600" cy="325" r="205" stroke="url(#neon)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="600" cy="325" r="175" fill="#091026" stroke="url(#neon)" stroke-width="2"/>
+  <path d="M510 315c0-66 44-114 90-114s90 48 90 114c0 54-30 100-90 116-60-16-90-62-90-116Z" fill="#0f1c3d" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M600 205v226M545 270c22 14 35 30 55 30M655 270c-22 14-35 30-55 30M540 340c24 8 42 20 60 20M660 340c-24 8-42 20-60 20" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="645" cy="285" rx="88" ry="88" fill="url(#heat)"/>
+  <circle cx="640" cy="285" r="24" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Uncertainty Distribution Card on Right -->
+  <g transform="translate(860, 195)">
+    <rect width="235" height="230" rx="18" fill="rgba(15,23,48,0.65)" stroke="rgba(168,85,247,0.4)"/>
+    <path d="M24 175 C55 170, 72 60, 118 58 C164 60, 180 170, 212 175" stroke="url(#neon)" stroke-width="3" fill="rgba(34,211,238,0.12)"/>
+    <line x1="24" y1="175" x2="212" y2="175" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
+    <line x1="118" y1="45" x2="118" y2="175" stroke="#a855f7" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <circle cx="118" cy="58" r="5" fill="#22d3ee"/>
+    <text x="118" y="268" text-anchor="middle" fill="#a855f7" font-family="monospace" font-size="14" letter-spacing="2">MC DROPOUT ENTROPY</text>
+  </g>
+  <!-- Connecting flow beams -->
+  <line x1="345" y1="315" x2="425" y2="315" stroke="url(#neon)" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="775" y1="315" x2="860" y2="315" stroke="url(#neon)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="600" y="592" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">HYBRID EFFICIENTNET · ViT · GRAD-CAM · XAI</text>
+</svg>
