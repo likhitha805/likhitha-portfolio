@@ -18,7 +18,7 @@ const EducationSection = ({ education = [] }) => (
       {education.length === 0 ? (
         <EmptyState
           title="No education entries yet"
-          description="Academic details can be added and updated anytime from the Admin Dashboard."
+          description="Academic details will be displayed here soon."
         />
       ) : (
         <div className="mx-auto grid max-w-5xl gap-6">

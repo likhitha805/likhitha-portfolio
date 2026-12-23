@@ -18,7 +18,7 @@ const AchievementsSection = ({ achievements = [] }) => (
       {achievements.length === 0 ? (
         <EmptyState
           title="No achievements added yet"
-          description="Add awards, hackathons, or publications from the Admin Dashboard."
+          description="Awards, hackathons, and publications will appear here soon."
         />
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

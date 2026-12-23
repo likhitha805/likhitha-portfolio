@@ -97,7 +97,7 @@ const SkillsSection = ({ skills = [] }) => {
         {skills.length === 0 ? (
           <EmptyState
             title="No skills listed yet"
-            description="Skills will appear here once added from the Admin Dashboard or database seed."
+            description="Technical skills will be listed here soon."
           />
         ) : (
           <>

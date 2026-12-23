@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ShieldCheck, Download } from 'lucide-react';
-import { portfolioService } from '../../services/portfolioService';
+import { Menu, X, Download } from 'lucide-react';
+import {
+  PUBLIC_RESUME_FILENAME,
+  PUBLIC_RESUME_URL,
+  portfolioService,
+} from '../../services/portfolioService';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -83,24 +87,18 @@ const Navbar = ({ profile, resume }) => {
         </nav>
 
         <div className="hidden items-center gap-2.5 lg:flex">
-          {resume && (
-            <a
-              href={portfolioService.getResumeDownloadUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-navy-900/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-electric-cyan/50 hover:text-electric-cyan"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Resume
-            </a>
-          )}
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-electric-purple/35 bg-electric-purple/10 px-3.5 py-2 text-xs font-medium text-purple-200 transition hover:border-electric-purple/70 hover:bg-electric-purple/20"
+          <a
+            href={
+              resume?._id
+                ? portfolioService.getResumeDownloadUrl(resume._id)
+                : PUBLIC_RESUME_URL
+            }
+            download={PUBLIC_RESUME_FILENAME}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-navy-900/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-electric-cyan/50 hover:text-electric-cyan"
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Admin
-          </Link>
+            <Download className="h-3.5 w-3.5" />
+            Resume
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -133,25 +131,18 @@ const Navbar = ({ profile, resume }) => {
                 </button>
               ))}
               <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-800 pt-3">
-                {resume && (
-                  <a
-                    href={portfolioService.getResumeDownloadUrl()}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-secondary flex-1 py-2.5 text-xs"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Resume
-                  </a>
-                )}
-                <Link
-                  to="/admin"
-                  onClick={() => setOpen(false)}
-                  className="btn-primary flex-1 py-2.5 text-xs"
+                <a
+                  href={
+                    resume?._id
+                      ? portfolioService.getResumeDownloadUrl(resume._id)
+                      : PUBLIC_RESUME_URL
+                  }
+                  download={PUBLIC_RESUME_FILENAME}
+                  className="btn-secondary flex-1 py-2.5 text-xs"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Admin Portal
-                </Link>
+                  <Download className="h-3.5 w-3.5" />
+                  Resume
+                </a>
               </div>
             </div>
           </motion.div>

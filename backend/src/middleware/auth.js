@@ -24,9 +24,17 @@ const protectAdmin = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, 'Invalid or expired authentication token.');
   }
 
+  if (decoded.role && decoded.role !== 'admin') {
+    throw new ApiError(403, 'Access denied. Administrator privileges required.');
+  }
+
   const admin = await Admin.findById(decoded.id).select('-passwordHash');
   if (!admin) {
     throw new ApiError(401, 'Admin account no longer exists.');
+  }
+
+  if (admin.role !== 'admin') {
+    throw new ApiError(403, 'Access denied. Administrator privileges required.');
   }
 
   req.admin = admin;

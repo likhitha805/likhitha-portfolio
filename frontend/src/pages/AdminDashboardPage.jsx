@@ -105,6 +105,27 @@ const AdminDashboardPage = () => {
     refreshAll();
   }, [refreshAll]);
 
+  useEffect(() => {
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    const createdMeta = !robotsMeta;
+    const prevContent = robotsMeta?.getAttribute('content') || '';
+
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex, nofollow');
+
+    return () => {
+      if (createdMeta) {
+        robotsMeta.remove();
+      } else {
+        robotsMeta.setAttribute('content', prevContent);
+      }
+    };
+  }, []);
+
   const handleLogout = async () => {
     await logout();
     navigate('/admin/login');

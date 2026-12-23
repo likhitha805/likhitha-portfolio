@@ -32,6 +32,11 @@ const resumeSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    fileData: {
+      type: Buffer,
+      default: null,
+      select: false,
+    },
     isActive: {
       type: Boolean,
       default: true,

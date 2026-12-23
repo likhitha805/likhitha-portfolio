@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, ArrowUp, Sparkles } from 'lucide-react';
 
 const Footer = ({ profile }) => {
@@ -82,9 +81,9 @@ const Footer = ({ profile }) => {
             <a href="#resume" className="transition hover:text-slate-300">
               Resume
             </a>
-            <Link to="/admin/login" className="transition hover:text-electric-cyan">
-              Admin Login
-            </Link>
+            <a href="#contact" className="transition hover:text-slate-300">
+              Contact
+            </a>
           </div>
         </div>
       </div>

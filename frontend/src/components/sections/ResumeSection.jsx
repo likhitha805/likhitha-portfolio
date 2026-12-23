@@ -1,11 +1,20 @@
 import { motion } from 'framer-motion';
-import { FileText, Download, Clock, HardDrive, ShieldCheck } from 'lucide-react';
+import { FileText, Download, Eye, Clock, HardDrive, ShieldCheck } from 'lucide-react';
 import SectionHeader from '../common/SectionHeader';
-import { portfolioService } from '../../services/portfolioService';
+import {
+  PUBLIC_RESUME_FILENAME,
+  PUBLIC_RESUME_URL,
+  portfolioService,
+} from '../../services/portfolioService';
 import { formatDate, formatFileSize } from '../../utils/media';
 
 const ResumeSection = ({ resume, profile }) => {
-  const downloadUrl = portfolioService.getResumeDownloadUrl();
+  const downloadUrl = resume?._id
+    ? portfolioService.getResumeDownloadUrl(resume._id)
+    : PUBLIC_RESUME_URL;
+  const viewUrl = resume?._id
+    ? portfolioService.getResumeViewUrl(resume._id)
+    : PUBLIC_RESUME_URL;
 
   return (
     <section id="resume" className="relative py-6 sm:py-8">
@@ -36,7 +45,7 @@ const ResumeSection = ({ resume, profile }) => {
 
                 {resume ? (
                   <>
-                    <p className="mt-1 text-sm text-slate-300">{resume.originalName}</p>
+                    <p className="mt-1 text-sm text-slate-300">{PUBLIC_RESUME_FILENAME}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400">
                       <span className="inline-flex items-center gap-1.5">
                         <HardDrive className="h-3.5 w-3.5 text-electric-cyan" />
@@ -54,30 +63,31 @@ const ResumeSection = ({ resume, profile }) => {
                   </>
                 ) : (
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-400">
-                    No resume PDF has been uploaded yet. Upload one anytime from{' '}
-                    <span className="text-electric-cyan">Admin Dashboard → Resume</span> to enable
-                    instant downloads.
+                    {PUBLIC_RESUME_FILENAME} · PDF Document
                   </p>
                 )}
               </div>
             </div>
 
-            {resume ? (
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+              <a
+                href={viewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary w-full justify-center px-6 py-3.5 sm:w-auto"
+              >
+                <Eye className="h-4 w-4 text-electric-cyan" />
+                View Resume
+              </a>
               <a
                 href={downloadUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary shrink-0 px-7 py-3.5"
+                download={PUBLIC_RESUME_FILENAME}
+                className="btn-primary w-full justify-center px-7 py-3.5 sm:w-auto"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
               </a>
-            ) : (
-              <button disabled className="btn-primary shrink-0 px-7 py-3.5 opacity-50">
-                <Download className="h-4 w-4" />
-                Resume Unavailable
-              </button>
-            )}
+            </div>
           </div>
         </motion.div>
       </div>

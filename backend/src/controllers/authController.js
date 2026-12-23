@@ -25,18 +25,26 @@ const formatAdmin = (admin) => ({
 // GET /api/auth/setup-status
 const getSetupStatus = asyncHandler(async (req, res) => {
   const count = await Admin.countDocuments();
+  const hasAdmin = count > 0;
   res.json({
     success: true,
-    hasAdmin: count > 0,
-    setupRequiresKey: Boolean(env.adminSetupSecret),
+    hasAdmin,
+    setupEnabled: !hasAdmin && (!env.isProd || Boolean(env.adminSetupSecret)),
   });
 });
 
-// POST /api/auth/setup (One-time secure admin creation; disabled once an admin exists)
+// POST /api/auth/setup (One-time secure admin creation; permanently disabled once an admin exists)
 const setupAdmin = asyncHandler(async (req, res) => {
   const existingCount = await Admin.countDocuments();
   if (existingCount > 0) {
-    throw new ApiError(403, 'Initial admin setup is already completed. Please sign in.');
+    throw new ApiError(403, 'Public admin registration is disabled.');
+  }
+
+  if (env.isProd && !env.adminSetupSecret) {
+    throw new ApiError(
+      403,
+      'Public admin registration is disabled in production. Use the server CLI setup script.'
+    );
   }
 
   const { name, email, password, setupKey } = req.body;
@@ -74,7 +82,7 @@ const login = asyncHandler(async (req, res) => {
   }
 
   const isMatch = await admin.comparePassword(password);
-  if (!isMatch) {
+  if (!isMatch || admin.role !== 'admin') {
     throw new ApiError(401, 'Invalid email or password.');
   }
 

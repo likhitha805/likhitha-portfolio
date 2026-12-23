@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { Upload, FileText, Download, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
+import { Upload, FileText, Download, Eye, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
-import { portfolioService } from '../../services/portfolioService';
+import {
+  PUBLIC_RESUME_FILENAME,
+  portfolioService,
+} from '../../services/portfolioService';
 import { formatDate, formatFileSize } from '../../utils/media';
 
 const ResumeTab = ({ resumes = [], onRefresh, notify }) => {
@@ -111,15 +114,27 @@ const ResumeTab = ({ resumes = [], onRefresh, notify }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   {r.isActive && (
-                    <a
-                      href={portfolioService.getResumeDownloadUrl()}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-secondary py-1.5 text-xs"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      Download
-                    </a>
+                    <>
+                      <a
+                        href={portfolioService.getResumeViewUrl(r._id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary py-1.5 text-xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        View
+                      </a>
+                      <a
+                        href={portfolioService.getResumeDownloadUrl(r._id)}
+                        download={PUBLIC_RESUME_FILENAME}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary py-1.5 text-xs"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        Download
+                      </a>
+                    </>
                   )}
                   <button
                     onClick={() => handleDelete(r._id)}

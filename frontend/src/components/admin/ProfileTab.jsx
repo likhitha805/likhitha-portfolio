@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Save, Camera, Loader2 } from 'lucide-react';
 import { adminService } from '../../services/adminService';
+import { PUBLIC_PROFILE_IMAGE_URL } from '../../services/portfolioService';
 import { resolveMediaUrl } from '../../utils/media';
 
 const ProfileTab = ({ profile, onRefresh, notify }) => {
@@ -108,7 +109,7 @@ const ProfileTab = ({ profile, onRefresh, notify }) => {
     }
   };
 
-  const photoUrl = resolveMediaUrl(profile?.profileImage);
+  const photoUrl = resolveMediaUrl(profile?.profileImage) || PUBLIC_PROFILE_IMAGE_URL;
 
   return (
     <div className="space-y-6">
@@ -121,7 +122,15 @@ const ProfileTab = ({ profile, onRefresh, notify }) => {
       <div className="glass-panel flex flex-col items-center gap-6 rounded-2xl p-6 sm:flex-row">
         <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-electric-cyan/40 bg-navy-950">
           {photoUrl ? (
-            <img src={photoUrl} alt="Portrait" className="h-full w-full object-cover object-top" />
+            <img
+              src={photoUrl}
+              alt="Portrait"
+              onError={(e) => {
+                if (e.currentTarget.src.endsWith(PUBLIC_PROFILE_IMAGE_URL)) return;
+                e.currentTarget.src = PUBLIC_PROFILE_IMAGE_URL;
+              }}
+              className="h-full w-full object-cover object-top"
+            />
           ) : (
             <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold gradient-text">
               L

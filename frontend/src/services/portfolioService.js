@@ -1,5 +1,9 @@
 import api, { API_BASE_URL } from './api';
 
+export const PUBLIC_PROFILE_IMAGE_URL = '/profile.jpg';
+export const PUBLIC_RESUME_URL = '/Likhitha_Allu_Resume.pdf';
+export const PUBLIC_RESUME_FILENAME = 'Likhitha_Allu_Resume.pdf';
+
 export const portfolioService = {
   getOverview: async () => {
     const { data } = await api.get('/portfolio');
@@ -41,7 +45,14 @@ export const portfolioService = {
     const { data } = await api.get('/resume');
     return data.data;
   },
-  getResumeDownloadUrl: () => `${API_BASE_URL}/resume/download`,
+  getResumeDownloadUrl: (version) =>
+    version
+      ? `${API_BASE_URL}/resume/download?v=${encodeURIComponent(version)}`
+      : `${API_BASE_URL}/resume/download`,
+  getResumeViewUrl: (version) =>
+    version
+      ? `${API_BASE_URL}/resume/view?v=${encodeURIComponent(version)}`
+      : `${API_BASE_URL}/resume/view`,
   submitContact: async (payload) => {
     const { data } = await api.post('/contact', payload);
     return data;

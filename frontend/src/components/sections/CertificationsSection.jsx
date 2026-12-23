@@ -16,7 +16,7 @@ const CertificationsSection = ({ certifications = [] }) => (
       {certifications.length === 0 ? (
         <EmptyState
           title="No certifications added yet"
-          description="Certifications can be added anytime through the Admin Dashboard."
+          description="Verified certifications will be listed here soon."
         />
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
