@@ -3,15 +3,34 @@ const path = require('path');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const DEFAULT_DEV_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
+
+const DEFAULT_PROD_ORIGINS = [
+  'https://likhitha-portfolio-v9u8.onrender.com',
+];
+
+const parseOrigins = (value = '') =>
+  String(value)
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
 const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: process.env.NODE_ENV === 'production',
   port: parseInt(process.env.PORT || '5000', 10),
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/likhitha_portfolio',
-  clientUrls: (process.env.CLIENT_URL || 'http://localhost:5173')
-    .split(',')
-    .map((u) => u.trim().replace(/\/+$/, ''))
-    .filter(Boolean),
+  clientUrls: Array.from(
+    new Set([
+      ...DEFAULT_PROD_ORIGINS,
+      ...(process.env.NODE_ENV === 'production' ? [] : DEFAULT_DEV_ORIGINS),
+      ...parseOrigins(process.env.CLIENT_URL),
+      ...parseOrigins(process.env.FRONTEND_URL),
+    ])
+  ),
   jwtSecret: process.env.JWT_SECRET || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   adminSetupSecret: process.env.ADMIN_SETUP_SECRET || '',

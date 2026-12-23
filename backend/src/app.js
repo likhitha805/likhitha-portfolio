@@ -10,7 +10,7 @@ const env = require('./config/env');
 const routes = require('./routes');
 const { apiLimiter } = require('./middleware/rateLimiter');
 const { sanitizeBody } = require('./middleware/validate');
-const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { ApiError, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { ensureDir } = require('./middleware/upload');
 
 const app = express();
@@ -29,21 +29,23 @@ app.use(
   })
 );
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-      const normalized = origin.replace(/\/+$/, '');
-      if (env.clientUrls.includes(normalized) || !env.isProd) {
-        return callback(null, true);
-      }
-      return callback(new Error(`Origin ${origin} is not allowed by CORS`));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  })
-);
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser requests (curl, health checks, server-to-server)
+    if (!origin) return callback(null, true);
+    const normalized = origin.replace(/\/+$/, '');
+    if (env.clientUrls.includes(normalized) || !env.isProd) {
+      return callback(null, true);
+    }
+    return callback(new ApiError(403, `Origin ${origin} is not allowed by CORS`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(compression());
 app.use(cookieParser());
